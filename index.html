@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MAKSYM BLEIBTGLEICH — Graphic Design, Visual Identity & Art Direction</title>
+  <meta name="description" content="Avant-garde graphic design portfolio of Maksym Bleibtgleich. Specializing in brand architecture, Swiss typographic systems, editorial design, 3D visual direction, and luxury packaging.">
+  <meta name="keywords" content="Graphic Design, Art Direction, Visual Identity, Swiss Typography, Brutalist Design, Editorial, Packaging, 3D Design">
+  
+  <!-- Modern Typography from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,600;1,400&family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@500;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Three.js 3D WebGL Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-light">
+
+  <!-- Grain Texture Overlay -->
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <!-- Custom Interactive Cursor -->
+  <div id="custom-cursor" class="custom-cursor" aria-hidden="true"></div>
+  <div id="cursor-follower" class="cursor-follower" aria-hidden="true"></div>
+
+  <!-- Floating Audio & Utility Bar -->
+  <header class="top-nav" id="main-nav">
+    <div class="nav-left">
+      <a href="#hero" class="brand-monogram" id="brand-logo">
+        <span class="mono-bracket">[</span>
+        <span class="brand-text">BLEIBTGLEICH.STUDIO</span>
+        <span class="mono-bracket">]</span>
+      </a>
+      <div class="status-pill" id="status-badge">
+        <span class="pulse-dot"></span>
+        <span class="status-text">AVAILABLE FOR COMMISSIONS (Q3/Q4)</span>
+      </div>
+    </div>
+
+    <div class="nav-right">
+      <!-- Audio Toggle -->
+      <button class="nav-btn sound-toggle-btn" id="sound-toggle" aria-label="Toggle synthesized audio feedback" title="Toggle Sound FX">
+        <span class="btn-icon">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+        </span>
+        <span class="btn-label" id="sound-label">AUDIO: ON</span>
+      </button>
+
+      <!-- Theme Switcher (Swiss White <-> Obsidian Inverted) -->
+      <button class="nav-btn theme-toggle-btn" id="theme-toggle" aria-label="Toggle Dark and Light theme" title="Toggle Inverted Theme">
+        <span class="theme-indicator"></span>
+        <span class="btn-label" id="theme-label">SWISS LIGHT</span>
+      </button>
+
+      <!-- Menu Button -->
+      <button class="nav-btn menu-trigger-btn" id="menu-toggle" aria-label="Toggle navigation drawer">
+        <span class="menu-bars">
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </span>
+        <span class="btn-label">INDEX</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Fullscreen Navigation Drawer Overlay -->
+  <aside class="nav-drawer" id="nav-drawer" aria-hidden="true">
+    <div class="drawer-header">
+      <span class="drawer-tag">[ SITE NAVIGATION INDEX ]</span>
+      <button class="drawer-close-btn" id="drawer-close" aria-label="Close navigation">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <nav class="drawer-links">
+      <a href="#hero" class="drawer-link" data-index="01">
+        <span class="link-idx">01</span>
+        <span class="link-title">OVERVIEW &amp; HERO</span>
+        <span class="link-desc">Visual Architecture &amp; Gaze</span>
+      </a>
+      <a href="#works" class="drawer-link" data-index="02">
+        <span class="link-idx">02</span>
+        <span class="link-title">SELECTED WORKS</span>
+        <span class="link-desc">Brand, Editorial, 3D &amp; Packaging</span>
+      </a>
+      <a href="#spatial-3d" class="drawer-link" data-index="03">
+        <span class="link-idx">03</span>
+        <span class="link-title">3D SPATIAL MONOLITH</span>
+        <span class="link-desc">Interactive WebGL Sculpture Lab</span>
+      </a>
+      <a href="#playground" class="drawer-link" data-index="04">
+        <span class="link-idx">04</span>
+        <span class="link-title">KINETIC TYPE LAB</span>
+        <span class="link-desc">Interactive Poster Studio</span>
+      </a>
+      <a href="#manifesto" class="drawer-link" data-index="05">
+        <span class="link-idx">05</span>
+        <span class="link-title">STUDIO MANIFESTO</span>
+        <span class="link-desc">Philosophy &amp; Client Roster</span>
+      </a>
+      <a href="#estimator" class="drawer-link" data-index="06">
+        <span class="link-idx">06</span>
+        <span class="link-title">SCOPE ESTIMATOR</span>
+        <span class="link-desc">Interactive Project Configurator</span>
+      </a>
+      <a href="#contact" class="drawer-link" data-index="07">
+        <span class="link-idx">07</span>
+        <span class="link-title">INQUIRIES &amp; CONTACT</span>
+        <span class="link-desc">Direct Line &amp; Worldwide Clocks</span>
+      </a>
+    </nav>
+    <div class="drawer-footer">
+      <div class="drawer-coords">
+        <span>LOC: 52.5200° N, 13.4050° E</span>
+        <span>BERLIN / GLOBAL</span>
+      </div>
+      <div class="drawer-socials">
+        <a href="https://instagram.com" target="_blank" rel="noreferrer">INSTAGRAM</a>
+        <a href="https://behance.net" target="_blank" rel="noreferrer">BEHANCE</a>
+        <a href="https://arena.cx" target="_blank" rel="noreferrer">ARE.NA</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN VIEWPORT CONTAINER -->
+  <main id="main-content">
+
+    <!-- HERO SECTION (Bleibtgleich Reference Layout) -->
+    <section class="hero-section" id="hero">
+      
+      <!-- Background Fluid Canvas Ribbon -->
+      <canvas id="hero-ribbon-canvas" class="hero-ribbon-canvas"></canvas>
+
+      <!-- Massive Watermark Typography -->
+      <div class="hero-watermark" aria-hidden="true">
+        <span class="watermark-left">bleibt</span>
+        <span class="watermark-right">gleich</span>
+      </div>
+
+      <!-- Architectural Grid Lines -->
+      <div class="hairline-grid-v" aria-hidden="true"></div>
+      <div class="hairline-grid-h" aria-hidden="true"></div>
+
+      <!-- Hero Content Layout -->
+      <div class="hero-container">
+
+        <!-- Top Left: Interactive Avatar & Gaze -->
+        <div class="hero-quadrant top-left">
+          <div class="avatar-wrapper" id="avatar-container" title="Interactive Gaze — Tracks Cursor">
+            <svg class="avatar-silhouette" id="avatar-svg" viewBox="0 0 160 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Organic Silhouette Contour -->
+              <path class="avatar-head-shape" d="M80 12C122 12 148 45 148 95C148 135 158 165 142 195C130 218 95 220 70 216C40 210 18 190 14 155C10 120 18 85 24 55C32 20 55 12 80 12Z" fill="currentColor"/>
+              
+              <!-- Glasses Bridge & Frame -->
+              <path class="glasses-bridge" d="M60 102H100" stroke="var(--bg-primary)" stroke-width="4.5" stroke-linecap="round"/>
+              <circle class="glasses-lens left" cx="50" cy="102" r="14" fill="var(--bg-primary)"/>
+              <circle class="glasses-lens right" cx="110" cy="102" r="14" fill="var(--bg-primary)"/>
+              
+              <!-- Interactive Pupils Tracking Mouse -->
+              <circle id="left-pupil" class="pupil" cx="50" cy="102" r="5.5" fill="currentColor"/>
+              <circle id="right-pupil" class="pupil" cx="110" cy="102" r="5.5" fill="currentColor"/>
+            </svg>
+            <div class="avatar-label">[ GAZE: ACTIVE ]</div>
+          </div>
+        </div>
+
+        <!-- Top Right: Location & Affiliation Specs -->
+        <div class="hero-quadrant top-right">
+          <div class="hero-meta-block">
+            <div class="meta-row">
+              <span class="meta-key">LOCATION</span>
+              <span class="meta-val">Based in Berlin &amp; Global</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-key">PRACTICE</span>
+              <span class="meta-val">Graphic Architecture &amp; Art Direction</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-key">COLLAB</span>
+              <span class="meta-val">Working w/ TFTL &amp; Selective Brands</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating 3D Interactive Card (As in bleibtgleich.dev) -->
+        <div class="hero-floating-card-anchor">
+          <div class="hero-floating-card" id="hero-floating-card" data-tilt>
+            <div class="card-inner-glow"></div>
+            <div class="card-top-bar">
+              <span class="card-chip"></span>
+              <span class="card-title">MAKSYM.DEV // STUDIO REEL</span>
+              <span class="card-indicator">LIVE</span>
+            </div>
+            
+            <div class="card-media-frame">
+              <img src="assets/images/project_cyberia.jpg" alt="Featured 3D Kinetic Direction" class="card-thumb" id="hero-card-img">
+              <div class="card-overlay-text">
+                <span class="overlay-tag">FEATURED 3D SCULPTURE</span>
+                <h4>CYBERIA FUTURES</h4>
+                <p>3D Spatial Direction &amp; Generative Brand System</p>
+              </div>
+            </div>
+
+            <div class="card-footer-specs">
+              <div class="spec-col">
+                <span class="spec-label">TYPE</span>
+                <span class="spec-data">3D / Identity</span>
+              </div>
+              <div class="spec-col">
+                <span class="spec-label">YEAR</span>
+                <span class="spec-data">2026</span>
+              </div>
+              <button class="card-action-btn" id="hero-card-btn" data-project-id="cyberia">
+                VIEW CASE
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Left: Discipline Badge -->
+        <div class="hero-quadrant bottom-left">
+          <div class="hero-discipline">
+            <span class="disc-label">ROLE</span>
+            <h3>Designer<br>&amp; Developer</h3>
+          </div>
+        </div>
+
+        <!-- Bottom Right: Grand Title -->
+        <div class="hero-quadrant bottom-right">
+          <h1 class="hero-headline">
+            <span class="headline-part name">Maksym Bleibtgleich</span>
+            <span class="headline-part tagline">Design<br>Digital.</span>
+          </h1>
+        </div>
+
+      </div>
+
+      <!-- Bottom Scroll Bar Indicator -->
+      <div class="hero-bottom-bar">
+        <div class="scroll-cue">
+          <span class="scroll-arrow">↓</span>
+          <span class="scroll-text">SCROLL TO INSPECT WORKS &amp; 3D LAB</span>
+        </div>
+        <div class="hero-index-coords">
+          <span>CATALOG: VOL. 26 // ISSUE 01</span>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- SECTION 01: SELECTED WORKS (Grid & List View) -->
+    <section class="section-works" id="works">
+      
+      <div class="section-header-bar">
+        <div class="section-title-wrap">
+          <span class="section-index">[ 01 // SELECTED WORKS ]</span>
+          <h2 class="section-title">COMMISSIONED &amp; EXPERIMENTAL CASES</h2>
+        </div>
+
+        <!-- Filter & View Controls -->
+        <div class="works-controls">
+          <!-- Category Filters -->
+          <div class="category-filters" id="category-filters" role="tablist">
+            <button class="filter-pill active" data-filter="all" role="tab" aria-selected="true">ALL (06)</button>
+            <button class="filter-pill" data-filter="brand" role="tab" aria-selected="false">BRAND IDENTITY (02)</button>
+            <button class="filter-pill" data-filter="editorial" role="tab" aria-selected="false">EDITORIAL &amp; PRINT (01)</button>
+            <button class="filter-pill" data-filter="3d" role="tab" aria-selected="false">3D &amp; SPATIAL (01)</button>
+            <button class="filter-pill" data-filter="packaging" role="tab" aria-selected="false">PACKAGING (01)</button>
+            <button class="filter-pill" data-filter="poster" role="tab" aria-selected="false">POSTERS (01)</button>
+          </div>
+
+          <!-- View Mode Toggle (Grid vs List) -->
+          <div class="view-mode-toggle" id="view-toggle">
+            <button class="view-btn active" id="btn-view-grid" title="Grid Layout">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+              </svg>
+              <span>GRID</span>
+            </button>
+            <button class="view-btn" id="btn-view-list" title="Editorial List Layout">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <line x1="3" y1="6" x2="21" y2="6" stroke="currentColor" stroke-width="2"></line>
+                <line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="2"></line>
+                <line x1="3" y1="18" x2="21" y2="18" stroke="currentColor" stroke-width="2"></line>
+              </svg>
+              <span>LIST</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- GRID VIEW CONTAINER -->
+      <div class="works-grid-container" id="works-grid">
+        
+        <!-- Project 01: AURA -->
+        <article class="project-card" data-category="brand" data-project-id="aura" data-tilt>
+          <div class="card-image-wrap">
+            <img src="assets/images/project_aura.jpg" alt="AURA Architecture Visual Identity" class="project-img" loading="lazy">
+            <div class="card-badge">BRAND IDENTITY</div>
+            <div class="card-year">2025</div>
+          </div>
+          <div class="card-info">
+            <div class="card-meta-line">
+              <span class="card-num">01 / 06</span>
+              <span class="card-client">AURA ARCHITECTURE &amp; DESIGN</span>
+            </div>
+            <h3 class="card-title">AURA Identity &amp; Systemic Stationery</h3>
+            <p class="card-summary">Complete Swiss-grid brand architecture, blind debossed stationery, custom grotesque logomark, and editorial spatial manual for high-end studio.</p>
+            <div class="card-tags">
+              <span>Swiss Grid</span>
+              <span>Blind Deboss</span>
+              <span>Identity Manual</span>
+            </div>
+            <button class="card-open-btn" data-project-id="aura">
+              INSPECT CASE STUDY
+              <span class="arrow-icon">→</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Project 02: MONOLITH -->
+        <article class="project-card" data-category="editorial" data-project-id="monolith" data-tilt>
+          <div class="card-image-wrap">
+            <img src="assets/images/project_monolith.jpg" alt="MONOLITH Brutalist Editorial Book" class="project-img" loading="lazy">
+            <div class="card-badge">EDITORIAL &amp; PRINT</div>
+            <div class="card-year">2025</div>
+          </div>
+          <div class="card-info">
+            <div class="card-meta-line">
+              <span class="card-num">02 / 06</span>
+              <span class="card-client">MONOLITH PRESS ZURICH</span>
+            </div>
+            <h3 class="card-title">Monolith 027: Brutalist Systemic Order</h3>
+            <p class="card-summary">A 320-page hardcover publication exploring brutalist architecture, asymmetrical column structures, oversized typographic hierarchy, and tactile silver inks.</p>
+            <div class="card-tags">
+              <span>Book Design</span>
+              <span>Typography</span>
+              <span>Offset Print</span>
+            </div>
+            <button class="card-open-btn" data-project-id="monolith">
+              INSPECT CASE STUDY
+              <span class="arrow-icon">→</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Project 03: CYBERIA -->
+        <article class="project-card" data-category="3d" data-project-id="cyberia" data-tilt>
+          <div class="card-image-wrap">
+            <img src="assets/images/project_cyberia.jpg" alt="CYBERIA 3D Spatial Identity" class="project-img" loading="lazy">
+            <div class="card-badge">3D &amp; SPATIAL</div>
+            <div class="card-year">2026</div>
+          </div>
+          <div class="card-info">
+            <div class="card-meta-line">
+              <span class="card-num">03 / 06</span>
+              <span class="card-client">CYBERIA LABS TOKYO</span>
+            </div>
+            <h3 class="card-title">Cyberia: Obsidian Chrome Dimensions</h3>
+            <p class="card-summary">Cinema 4D and Octane generative 3D visual language, dynamic liquid chrome sculptures, iridescent light dispersion, and spatial interface architecture.</p>
+            <div class="card-tags">
+              <span>Cinema 4D</span>
+              <span>Octane Render</span>
+              <span>Generative 3D</span>
+            </div>
+            <button class="card-open-btn" data-project-id="cyberia">
+              INSPECT CASE STUDY
+              <span class="arrow-icon">→</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Project 04: VAPOR & STONE -->
+        <article class="project-card" data-category="packaging" data-project-id="vapor" data-tilt>
+          <div class="card-image-wrap">
+            <img src="assets/images/project_vapor.jpg" alt="VAPOR & STONE Luxury Packaging" class="project-img" loading="lazy">
+            <div class="card-badge">PACKAGING</div>
+            <div class="card-year">2024</div>
+          </div>
+          <div class="card-info">
+            <div class="card-meta-line">
+              <span class="card-num">04 / 06</span>
+              <span class="card-client">VAPOR &amp; STONE BOTANICALS</span>
+            </div>
+            <h3 class="card-title">Vapor &amp; Stone: Tactile Scent Packaging</h3>
+            <p class="card-summary">Matte black unboxing experience, frosted obsidian flacons, blind debossed typography on textured FSC-certified paperboard, and minimal typographic labels.</p>
+            <div class="card-tags">
+              <span>Luxury Packaging</span>
+              <span>Foil Stamping</span>
+              <span>Sustainable Paper</span>
+            </div>
+            <button class="card-open-btn" data-project-id="vapor">
+              INSPECT CASE STUDY
+              <span class="arrow-icon">→</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Project 05: SYNTAX ERROR -->
+        <article class="project-card" data-category="poster" data-project-id="syntax" data-tilt>
+          <div class="card-image-wrap">
+            <img src="assets/images/project_syntax.jpg" alt="SYNTAX ERROR Poster Exhibition" class="project-img" loading="lazy">
+            <div class="card-badge">POSTER SYSTEMS</div>
+            <div class="card-year">2024</div>
+          </div>
+          <div class="card-info">
+            <div class="card-meta-line">
+              <span class="card-num">05 / 06</span>
+              <span class="card-client">BASEL ART GALLERY EXHIBITION</span>
+            </div>
+            <h3 class="card-title">Syntax Error // Systemic Disorder</h3>
+            <p class="card-summary">Experimental typographic poster series exploring digital corruptions, algorithmic halftone patterns, barcode typography, and brutalist exhibition collateral.</p>
+            <div class="card-tags">
+              <span>Experimental Type</span>
+              <span>Halftone Screen</span>
+              <span>Exhibition</span>
+            </div>
+            <button class="card-open-btn" data-project-id="syntax">
+              INSPECT CASE STUDY
+              <span class="arrow-icon">→</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Project 06: HYPEROBJECT -->
+        <article class="project-card" data-category="brand" data-project-id="hyperobject" data-tilt>
+          <div class="card-image-wrap">
+            <img src="assets/images/project_hyperobject.jpg" alt="HYPEROBJECT Digital Brand Direction" class="project-img" loading="lazy">
+            <div class="card-badge">BRAND IDENTITY &amp; UI</div>
+            <div class="card-year">2025</div>
+          </div>
+          <div class="card-info">
+            <div class="card-meta-line">
+              <span class="card-num">06 / 06</span>
+              <span class="card-client">HYPEROBJECT DIGITAL NETWORK</span>
+            </div>
+            <h3 class="card-title">Visual Architects: Digital Brand System</h3>
+            <p class="card-summary">A high-contrast digital visual system, typographic guidelines, design token architecture, interactive dark mode UI, and kinetic web components.</p>
+            <div class="card-tags">
+              <span>Design System</span>
+              <span>UI Architecture</span>
+              <span>Kinetic Web</span>
+            </div>
+            <button class="card-open-btn" data-project-id="hyperobject">
+              INSPECT CASE STUDY
+              <span class="arrow-icon">→</span>
+            </button>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- LIST VIEW CONTAINER (With Floating Cursor Preview) -->
+      <div class="works-list-container" id="works-list" style="display: none;">
+        <div class="list-table-header">
+          <span class="col-idx">#</span>
+          <span class="col-title">PROJECT &amp; IDENTITY</span>
+          <span class="col-client">CLIENT</span>
+          <span class="col-discipline">DISCIPLINE</span>
+          <span class="col-year">YEAR</span>
+          <span class="col-action">ACTION</span>
+        </div>
+
+        <div class="list-table-body">
+          
+          <div class="list-row" data-category="brand" data-project-id="aura" data-preview="assets/images/project_aura.jpg">
+            <span class="col-idx">01</span>
+            <span class="col-title"><strong>AURA</strong> — Identity &amp; Systemic Stationery</span>
+            <span class="col-client">Aura Architecture Studio</span>
+            <span class="col-discipline">Brand Architecture, Print</span>
+            <span class="col-year">2025</span>
+            <span class="col-action"><button class="list-inspect-btn">INSPECT →</button></span>
+          </div>
+
+          <div class="list-row" data-category="editorial" data-project-id="monolith" data-preview="assets/images/project_monolith.jpg">
+            <span class="col-idx">02</span>
+            <span class="col-title"><strong>MONOLITH 027</strong> — Brutalist Systemic Order</span>
+            <span class="col-client">Monolith Press Zurich</span>
+            <span class="col-discipline">Editorial Book, Typography</span>
+            <span class="col-year">2025</span>
+            <span class="col-action"><button class="list-inspect-btn">INSPECT →</button></span>
+          </div>
+
+          <div class="list-row" data-category="3d" data-project-id="cyberia" data-preview="assets/images/project_cyberia.jpg">
+            <span class="col-idx">03</span>
+            <span class="col-title"><strong>CYBERIA</strong> — Obsidian Chrome Dimensions</span>
+            <span class="col-client">Cyberia Labs Tokyo</span>
+            <span class="col-discipline">3D Spatial, C4D Render</span>
+            <span class="col-year">2026</span>
+            <span class="col-action"><button class="list-inspect-btn">INSPECT →</button></span>
+          </div>
+
+          <div class="list-row" data-category="packaging" data-project-id="vapor" data-preview="assets/images/project_vapor.jpg">
+            <span class="col-idx">04</span>
+            <span class="col-title"><strong>VAPOR &amp; STONE</strong> — Tactile Scent Packaging</span>
+            <span class="col-client">Vapor &amp; Stone Botanicals</span>
+            <span class="col-discipline">Packaging, Deboss Box</span>
+            <span class="col-year">2024</span>
+            <span class="col-action"><button class="list-inspect-btn">INSPECT →</button></span>
+          </div>
+
+          <div class="list-row" data-category="poster" data-project-id="syntax" data-preview="assets/images/project_syntax.jpg">
+            <span class="col-idx">05</span>
+            <span class="col-title"><strong>SYNTAX ERROR</strong> — Systemic Disorder Posters</span>
+            <span class="col-client">Basel Art Gallery</span>
+            <span class="col-discipline">Poster Series, Halftone</span>
+            <span class="col-year">2024</span>
+            <span class="col-action"><button class="list-inspect-btn">INSPECT →</button></span>
+          </div>
+
+          <div class="list-row" data-category="brand" data-project-id="hyperobject" data-preview="assets/images/project_hyperobject.jpg">
+            <span class="col-idx">06</span>
+            <span class="col-title"><strong>VISUAL ARCHITECTS</strong> — Digital Brand System</span>
+            <span class="col-client">Hyperobject Network</span>
+            <span class="col-discipline">Design System, UI/UX</span>
+            <span class="col-year">2025</span>
+            <span class="col-action"><button class="list-inspect-btn">INSPECT →</button></span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Floating Hover Cursor Preview Card for List View -->
+      <div class="floating-hover-preview" id="hover-preview" aria-hidden="true">
+        <img src="" alt="" id="hover-preview-img">
+        <div class="preview-caption" id="hover-preview-caption"></div>
+      </div>
+
+    </section>
+
+    <!-- SECTION 02: 3D SPATIAL MONOLITH (Interactive Three.js 3D Sculptural Object) -->
+    <section class="section-3d-monolith" id="spatial-3d">
+      
+      <div class="spatial-header">
+        <div class="section-title-wrap">
+          <span class="section-index">[ 02 // 3D SPATIAL MONOLITH ]</span>
+          <h2 class="section-title">INTERACTIVE 3D KINETIC SCULPTURE</h2>
+        </div>
+        <p class="spatial-intro">
+          Procedural 3D sculptural object built with custom WebGL materials. Drag to orbit in 360°, tweak shader materials, and trigger kinetic deformations in real time.
+        </p>
+      </div>
+
+      <div class="spatial-workspace">
+        
+        <!-- WebGL 3D Canvas Viewport -->
+        <div class="webgl-canvas-wrapper" id="webgl-wrapper">
+          <canvas id="sculpture-3d-canvas"></canvas>
+
+          <!-- Top HUD Badges -->
+          <div class="hud-top-bar">
+            <div class="hud-stat-pill">
+              <span class="hud-dot live"></span>
+              <span>RENDER: WEBGL 2.0 // THREE.JS</span>
+            </div>
+            <div class="hud-stat-pill">
+              <span>TOPOLOGY: STELLATED MONOLITH</span>
+            </div>
+            <div class="hud-stat-pill">
+              <span id="hud-fps-counter">60 FPS</span>
+            </div>
+          </div>
+
+          <!-- Center Interaction Guidance -->
+          <div class="hud-interaction-cue" id="hud-interaction-cue">
+            <span>[ DRAG TO ORBIT • SCROLL TO ZOOM • CLICK TO DISTORT ]</span>
+          </div>
+
+          <!-- Bottom Coordinates HUD -->
+          <div class="hud-bottom-bar">
+            <span class="hud-coord" id="hud-rot-readout">ROTATION: X: 0.00° | Y: 0.00°</span>
+            <span class="hud-coord" id="hud-vert-readout">FACETS: 1,440 // SHARDS: 16</span>
+          </div>
+        </div>
+
+        <!-- 3D Controls Panel -->
+        <div class="spatial-controls-deck">
+          <div class="control-header">
+            <span class="panel-tag">[ 3D SHADER &amp; TOPOLOGY CONTROLLER ]</span>
+            <button class="control-reset-btn" id="btn-reset-3d" title="Reset 3D View">RESET VIEW</button>
+          </div>
+
+          <!-- Material Matrix Selector -->
+          <div class="control-group">
+            <label>MATERIAL MATRIX</label>
+            <div class="material-preset-grid" id="material-presets">
+              <button class="mat-btn active" data-mat="obsidian">
+                <span class="mat-swatch obsidian"></span>
+                <span class="mat-name">01. OBSIDIAN CHROME</span>
+              </button>
+              <button class="mat-btn" data-mat="ceramic">
+                <span class="mat-swatch ceramic"></span>
+                <span class="mat-name">02. SWISS CERAMIC</span>
+              </button>
+              <button class="mat-btn" data-mat="mercury">
+                <span class="mat-swatch mercury"></span>
+                <span class="mat-name">03. LIQUID MERCURY</span>
+              </button>
+              <button class="mat-btn" data-mat="wireframe">
+                <span class="mat-swatch wireframe"></span>
+                <span class="mat-name">04. LATTICE MATRIX</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Deconstruct / Explode Geometry Slider -->
+          <div class="control-group">
+            <div class="slider-label-row">
+              <label for="slider-3d-explode">FACET DECONSTRUCTION</label>
+              <span class="slider-val" id="val-3d-explode">0%</span>
+            </div>
+            <input type="range" id="slider-3d-explode" min="0" max="100" value="0" class="lab-slider">
+          </div>
+
+          <!-- Kinetic Auto-Rotation Speed -->
+          <div class="control-group">
+            <div class="slider-label-row">
+              <label for="slider-3d-speed">KINETIC ORBIT SPEED</label>
+              <span class="slider-val" id="val-3d-speed">1.0x</span>
+            </div>
+            <input type="range" id="slider-3d-speed" min="0" max="40" value="10" class="lab-slider">
+          </div>
+
+          <!-- Pulse Deformation -->
+          <div class="control-group">
+            <div class="slider-label-row">
+              <label for="slider-3d-morph">PULSE INTENSITY</label>
+              <span class="slider-val" id="val-3d-morph">30%</span>
+            </div>
+            <input type="range" id="slider-3d-morph" min="0" max="100" value="30" class="lab-slider">
+          </div>
+
+          <!-- Quick Actions & Shading Toggles -->
+          <div class="control-toggles-row">
+            <button class="lab-toggle-btn active" id="toggle-3d-rings">ORBITAL RINGS: ON</button>
+            <button class="lab-toggle-btn active" id="toggle-3d-shards">SHARD NODES: ON</button>
+            <button class="lab-toggle-btn pulse-action" id="btn-trigger-pulse">⚡ TRIGGER KINETIC PULSE</button>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- SECTION 03: KINETIC TYPE & POSTER LAB (Interactive Graphic Playground) -->
+    <section class="section-playground" id="playground">
+      
+      <div class="playground-header">
+        <div class="section-title-wrap">
+          <span class="section-index">[ 03 // KINETIC TYPE LAB ]</span>
+          <h2 class="section-title">INTERACTIVE POSTER &amp; KINETIC TYPOGRAPHY STUDIO</h2>
+        </div>
+        <p class="playground-intro">
+          Manipulate typographic tension, wave frequency, tracking, and graphic distortion in real time. Export your bespoke generative Swiss poster directly to PNG.
+        </p>
+      </div>
+
+      <div class="playground-workspace">
+        
+        <!-- Controls Panel -->
+        <div class="lab-controls-panel">
+          <div class="control-header">
+            <span class="panel-tag">[ PARAMETERS ENGINE ]</span>
+            <button class="control-reset-btn" id="btn-reset-poster" title="Reset to Defaults">RESET</button>
+          </div>
+
+          <!-- Poster Text Input -->
+          <div class="control-group">
+            <label for="poster-text-input">POSTER HEADLINE</label>
+            <input type="text" id="poster-text-input" value="SYSTEMIC / DISORDER" class="lab-text-input" maxlength="28">
+          </div>
+
+          <!-- Secondary Subtitle -->
+          <div class="control-group">
+            <label for="poster-subtext-input">SUB-HEADLINE</label>
+            <input type="text" id="poster-subtext-input" value="SWISS CONTEMPORARY // 2026" class="lab-text-input" maxlength="36">
+          </div>
+
+          <!-- Wave / Glitch Distortion -->
+          <div class="control-group">
+            <div class="slider-label-row">
+              <label for="slider-distortion">WAVE DISTORTION</label>
+              <span class="slider-val" id="val-distortion">35px</span>
+            </div>
+            <input type="range" id="slider-distortion" min="0" max="100" value="35" class="lab-slider">
+          </div>
+
+          <!-- Kinetic Speed / Wave Frequency -->
+          <div class="control-group">
+            <div class="slider-label-row">
+              <label for="slider-frequency">KINETIC FREQUENCY</label>
+              <span class="slider-val" id="val-frequency">1.8 Hz</span>
+            </div>
+            <input type="range" id="slider-frequency" min="0" max="50" value="18" class="lab-slider">
+          </div>
+
+          <!-- Letter Tracking -->
+          <div class="control-group">
+            <div class="slider-label-row">
+              <label for="slider-tracking">LETTER TRACKING</label>
+              <span class="slider-val" id="val-tracking">8px</span>
+            </div>
+            <input type="range" id="slider-tracking" min="-10" max="40" value="8" class="lab-slider">
+          </div>
+
+          <!-- Font Weight -->
+          <div class="control-group">
+            <div class="slider-label-row">
+              <label for="slider-weight">FONT WEIGHT</label>
+              <span class="slider-val" id="val-weight">800</span>
+            </div>
+            <input type="range" id="slider-weight" min="400" max="900" step="100" value="800" class="lab-slider">
+          </div>
+
+          <!-- Toggle Buttons -->
+          <div class="control-toggles-row">
+            <button class="lab-toggle-btn active" id="toggle-grid">GRID OVERLAY: ON</button>
+            <button class="lab-toggle-btn active" id="toggle-barcode">BARCODE: ON</button>
+            <button class="lab-toggle-btn" id="toggle-invert">INVERT COLOR</button>
+          </div>
+
+          <!-- Export Poster Button -->
+          <div class="export-wrap">
+            <button class="export-poster-btn" id="btn-export-poster">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              EXPORT HIGH-RES POSTER (PNG)
+            </button>
+            <span class="export-note">* Generates print-ready 1600×2200 canvas render</span>
+          </div>
+
+        </div>
+
+        <!-- Live Canvas Preview Frame -->
+        <div class="lab-canvas-frame">
+          <div class="canvas-mount-wrap">
+            <canvas id="poster-canvas" width="600" height="840"></canvas>
+            <div class="canvas-corner tl">+</div>
+            <div class="canvas-corner tr">+</div>
+            <div class="canvas-corner bl">+</div>
+            <div class="canvas-corner br">+</div>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- SECTION 04: STUDIO MANIFESTO, PHILOSOPHY & CLIENTS -->
+    <section class="section-manifesto" id="manifesto">
+      
+      <div class="manifesto-grid">
+        
+        <!-- Left Column: Manifesto Text -->
+        <div class="manifesto-left">
+          <span class="section-index">[ 04 // STUDIO MANIFESTO ]</span>
+          <blockquote class="manifesto-quote">
+            “We sculpt visual systems where radical Swiss precision meets deliberate digital disruption. Form is never accidental; it is the physical architecture of thought.”
+          </blockquote>
+
+          <div class="manifesto-pillars">
+            <div class="pillar-item">
+              <div class="pillar-num">01</div>
+              <div class="pillar-content">
+                <h4>TYPOGRAPHIC RIGOR</h4>
+                <p>Rooted in the International Typographic Style, our systems prioritize structural hierarchy, asymmetric rhythm, and uncompromising legibility under extreme scale.</p>
+              </div>
+            </div>
+
+            <div class="pillar-item">
+              <div class="pillar-num">02</div>
+              <div class="pillar-content">
+                <h4>SPATIAL TENSION</h4>
+                <p>Negative space is not empty; it is charged with intention. We use hairline grid lines and monolithic forms to create arresting editorial balance.</p>
+              </div>
+            </div>
+
+            <div class="pillar-item">
+              <div class="pillar-num">03</div>
+              <div class="pillar-content">
+                <h4>TACTILE DIGITALISM</h4>
+                <p>Bridging physical print heritage (blind deboss, heavy cotton stock, offset inks) with kinetic digital dimensions (WebGL, 3D physics, real-time code).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Honors, Exhibitions & Recognition -->
+        <div class="manifesto-right">
+          <div class="manifesto-card">
+            <span class="card-meta-tag">[ SELECTED HONORS &amp; RECOGNITION ]</span>
+            
+            <ul class="honors-list">
+              <li class="honor-row">
+                <span class="honor-year">2026</span>
+                <div class="honor-detail">
+                  <strong>Awwwards Site of the Month</strong>
+                  <span>Maksym Bleibtgleich Studio Reel</span>
+                </div>
+              </li>
+              <li class="honor-row">
+                <span class="honor-year">2025</span>
+                <div class="honor-detail">
+                  <strong>Type Directors Club (TDC) New York</strong>
+                  <span>Certificate of Typographic Excellence — Monolith 027</span>
+                </div>
+              </li>
+              <li class="honor-row">
+                <span class="honor-year">2025</span>
+                <div class="honor-detail">
+                  <strong>Tokyo TDC Annual Award</strong>
+                  <span>Nominated for Best Editorial Identity</span>
+                </div>
+              </li>
+              <li class="honor-row">
+                <span class="honor-year">2024</span>
+                <div class="honor-detail">
+                  <strong>Red Dot Best of the Best</strong>
+                  <span>Vapor &amp; Stone Botanical Packaging System</span>
+                </div>
+              </li>
+              <li class="honor-row">
+                <span class="honor-year">2024</span>
+                <div class="honor-detail">
+                  <strong>D&amp;AD Wood Pencil</strong>
+                  <span>Syntax Error // Spatial Exhibition Design</span>
+                </div>
+              </li>
+            </ul>
+
+            <!-- Client Roster Marquee -->
+            <div class="clients-marquee-wrap">
+              <span class="marquee-label">TRUSTED BY COMMISSIONS GLOBALLY:</span>
+              <div class="marquee-track">
+                <div class="marquee-content">
+                  <span>ACNE STUDIOS</span>
+                  <span>•</span>
+                  <span>BALENCIAGA ARTS</span>
+                  <span>•</span>
+                  <span>VITRA FURNITURE</span>
+                  <span>•</span>
+                  <span>MOMA DESIGN STORE</span>
+                  <span>•</span>
+                  <span>BANG &amp; OLUFSEN</span>
+                  <span>•</span>
+                  <span>SONOS SOUND</span>
+                  <span>•</span>
+                  <span>HAUSER &amp; WIRTH</span>
+                  <span>•</span>
+                </div>
+                <div class="marquee-content" aria-hidden="true">
+                  <span>ACNE STUDIOS</span>
+                  <span>•</span>
+                  <span>BALENCIAGA ARTS</span>
+                  <span>•</span>
+                  <span>VITRA FURNITURE</span>
+                  <span>•</span>
+                  <span>MOMA DESIGN STORE</span>
+                  <span>•</span>
+                  <span>BANG &amp; OLUFSEN</span>
+                  <span>•</span>
+                  <span>SONOS SOUND</span>
+                  <span>•</span>
+                  <span>HAUSER &amp; WIRTH</span>
+                  <span>•</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- SECTION 05: INTERACTIVE PROJECT BRIEF & SCOPE ESTIMATOR -->
+    <section class="section-estimator" id="estimator">
+      
+      <div class="section-header-bar">
+        <div class="section-title-wrap">
+          <span class="section-index">[ 05 // SCOPE &amp; INQUIRY ESTIMATOR ]</span>
+          <h2 class="section-title">CALCULATE YOUR PROJECT SPRINT</h2>
+        </div>
+        <p class="estimator-desc">
+          Select your required disciplines and delivery timeframe to generate a tailored scope blueprint and direct brief.
+        </p>
+      </div>
+
+      <div class="estimator-container">
+        
+        <!-- Left: Options Selector -->
+        <div class="estimator-options">
+          
+          <!-- Step 1: Select Disciplines -->
+          <div class="estimator-group">
+            <span class="opt-step">STEP 01</span>
+            <label class="opt-label">REQUIRED DISCIPLINES (SELECT MULTIPLE)</label>
+            
+            <div class="services-selector" id="services-selector">
+              <button class="service-chip active" data-service="brand" data-weeks="3" data-name="Brand Architecture & Identity">
+                <span class="chip-check">✓</span>
+                <span class="chip-text">Brand Architecture &amp; Identity</span>
+              </button>
+              <button class="service-chip active" data-service="editorial" data-weeks="2" data-name="Editorial & Print Publication">
+                <span class="chip-check">✓</span>
+                <span class="chip-text">Editorial &amp; Print Publication</span>
+              </button>
+              <button class="service-chip" data-service="packaging" data-weeks="2" data-name="Luxury Tactile Packaging">
+                <span class="chip-check">+</span>
+                <span class="chip-text">Luxury Tactile Packaging</span>
+              </button>
+              <button class="service-chip" data-service="3d" data-weeks="3" data-name="3D Key Visuals & Spatial Art">
+                <span class="chip-check">+</span>
+                <span class="chip-text">3D Key Visuals &amp; Spatial Art</span>
+              </button>
+              <button class="service-chip" data-service="web" data-weeks="3" data-name="Digital Design System & Interactive UI">
+                <span class="chip-check">+</span>
+                <span class="chip-text">Digital Design System &amp; Web</span>
+              </button>
+              <button class="service-chip" data-service="poster" data-weeks="1" data-name="Custom Typography & Poster Campaign">
+                <span class="chip-check">+</span>
+                <span class="chip-text">Custom Typography &amp; Poster System</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2: Timeframe / Pace -->
+          <div class="estimator-group">
+            <span class="opt-step">STEP 02</span>
+            <label class="opt-label">DELIVERY TIMEFRAME &amp; VELOCITY</label>
+            
+            <div class="timeframe-selector" id="timeframe-selector">
+              <label class="radio-card active">
+                <input type="radio" name="timeframe" value="standard" checked>
+                <div class="radio-card-body">
+                  <span class="tier-title">STANDARD PACED</span>
+                  <span class="tier-desc">Iterative, full discovery &amp; design workshops</span>
+                  <span class="tier-mult">1.0x Baseline</span>
+                </div>
+              </label>
+
+              <label class="radio-card">
+                <input type="radio" name="timeframe" value="accelerated">
+                <div class="radio-card-body">
+                  <span class="tier-title">ACCELERATED SPRINT</span>
+                  <span class="tier-desc">Dedicated full studio focus with rapid revisions</span>
+                  <span class="tier-mult">1.25x Priority</span>
+                </div>
+              </label>
+
+              <label class="radio-card">
+                <input type="radio" name="timeframe" value="enterprise">
+                <div class="radio-card-body">
+                  <span class="tier-title">COMPREHENSIVE ECOSYSTEM</span>
+                  <span class="tier-desc">Multi-channel brand rollout + full asset library</span>
+                  <span class="tier-mult">1.5x Scope</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right: Real-time Scope Summary Card -->
+        <div class="estimator-summary-card">
+          <div class="summary-header">
+            <span class="summary-badge">[ ESTIMATED SPRINT SCOPE ]</span>
+            <span class="summary-id">REF #EST-2026</span>
+          </div>
+
+          <div class="summary-metrics">
+            <div class="metric-block">
+              <span class="metric-label">ESTIMATED TIMELINE</span>
+              <div class="metric-val" id="est-timeline">4 — 6 WEEKS</div>
+            </div>
+            <div class="metric-block">
+              <span class="metric-label">DELIVERABLES COUNT</span>
+              <div class="metric-val" id="est-deliverables-count">8 CORE ASSETS</div>
+            </div>
+          </div>
+
+          <div class="summary-breakdown">
+            <span class="breakdown-title">SCOPE INCLUSIONS:</span>
+            <ul class="breakdown-list" id="est-inclusions-list">
+              <li>Comprehensive Brand Architecture Manual</li>
+              <li>Vector Mark, Monogram &amp; Typographic System</li>
+              <li>Editorial Print Guidelines &amp; Grid Sheets</li>
+              <li>Production-Ready Asset Kit (Vector + Print Inks)</li>
+            </ul>
+          </div>
+
+          <!-- Generated Brief Clipboard Box -->
+          <div class="brief-box">
+            <span class="brief-label">GENERATED BRIEF MANIFEST:</span>
+            <div class="brief-text-preview" id="est-brief-text">
+              Project Scope: Brand Architecture & Editorial Print | Timeline: 4-6 Weeks | Studio Target: Q3/Q4
+            </div>
+          </div>
+
+          <div class="summary-actions">
+            <button class="brief-copy-btn" id="btn-copy-brief">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              COPY PROJECT BRIEF
+            </button>
+            <a href="#contact" class="brief-inquire-btn" id="btn-inquire-direct">
+              PROCEED TO INQUIRY →
+            </a>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- SECTION 06: CONTACT & WORLDWIDE COORDINATES -->
+    <section class="section-contact" id="contact">
+      
+      <div class="contact-grid">
+        
+        <!-- Left: Interactive Form -->
+        <div class="contact-form-wrap">
+          <span class="section-index">[ 06 // INITIATE DIALOGUE ]</span>
+          <h2 class="contact-title">LET’S BUILD SOMETHING EXTRAORDINARY.</h2>
+          <p class="contact-subtitle">
+            Currently accepting commissions for comprehensive brand systems, editorial publications, 3D visual campaigns, and design direction.
+          </p>
+
+          <form class="contact-form" id="studio-contact-form" onsubmit="event.preventDefault();">
+            <div class="form-row">
+              <div class="form-field">
+                <label for="contact-name">YOUR NAME / STUDIO</label>
+                <input type="text" id="contact-name" placeholder="e.g. Julian Reed" required>
+              </div>
+              <div class="form-field">
+                <label for="contact-email">DIRECT EMAIL</label>
+                <input type="email" id="contact-email" placeholder="e.g. j.reed@aura.studio" required>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="contact-service">PROJECT TYPE</label>
+              <select id="contact-service">
+                <option value="brand">Brand Architecture &amp; Identity</option>
+                <option value="editorial">Editorial Book &amp; Publication Design</option>
+                <option value="3d">3D Spatial Renders &amp; Key Visuals</option>
+                <option value="packaging">Luxury Tactile Packaging</option>
+                <option value="poster">Typography &amp; Poster Exhibition</option>
+                <option value="direction">Comprehensive Creative Direction</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="contact-message">PROJECT BRIEF &amp; TIMELINE</label>
+              <textarea id="contact-message" rows="4" placeholder="Tell us about the vision, timeline, and deliverables..."></textarea>
+            </div>
+
+            <div class="form-submit-row">
+              <button type="submit" class="submit-btn" id="btn-submit-inquiry">
+                TRANSMIT INQUIRY
+                <span class="submit-arrow">→</span>
+              </button>
+              <span class="form-status" id="form-status-msg"></span>
+            </div>
+          </form>
+        </div>
+
+        <!-- Right: Studio Details & Local Clocks -->
+        <div class="contact-info-wrap">
+          
+          <div class="direct-email-box">
+            <span class="box-label">DIRECT STUDIO TRANSMISSION:</span>
+            <div class="email-display">
+              <span class="email-address" id="studio-email-text">hello@bleibtgleich.studio</span>
+              <button class="copy-email-btn" id="btn-copy-email" title="Copy Email">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                COPY
+              </button>
+            </div>
+          </div>
+
+          <!-- Studio Time Zones -->
+          <div class="clocks-grid">
+            <div class="clock-card">
+              <span class="clock-city">BERLIN (HQ)</span>
+              <span class="clock-time" id="clock-berlin">12:00:00 UTC+2</span>
+              <span class="clock-tz">CENTRAL EUROPEAN TIME</span>
+            </div>
+            <div class="clock-card">
+              <span class="clock-city">NEW YORK</span>
+              <span class="clock-time" id="clock-nyc">06:00:00 UTC-4</span>
+              <span class="clock-tz">EASTERN TIME</span>
+            </div>
+            <div class="clock-card">
+              <span class="clock-city">TOKYO</span>
+              <span class="clock-time" id="clock-tokyo">19:00:00 UTC+9</span>
+              <span class="clock-tz">JAPAN STANDARD TIME</span>
+            </div>
+          </div>
+
+          <!-- Social Channels -->
+          <div class="socials-block">
+            <span class="socials-label">DIGITAL ARCHIVES &amp; PROFILES:</span>
+            <div class="social-links-grid">
+              <a href="https://instagram.com" target="_blank" rel="noreferrer" class="social-link-pill">
+                <span>INSTAGRAM</span>
+                <span class="ext-arrow">↗</span>
+              </a>
+              <a href="https://behance.net" target="_blank" rel="noreferrer" class="social-link-pill">
+                <span>BEHANCE</span>
+                <span class="ext-arrow">↗</span>
+              </a>
+              <a href="https://read.cv" target="_blank" rel="noreferrer" class="social-link-pill">
+                <span>READ.CV</span>
+                <span class="ext-arrow">↗</span>
+              </a>
+              <a href="https://arena.cx" target="_blank" rel="noreferrer" class="social-link-pill">
+                <span>ARE.NA</span>
+                <span class="ext-arrow">↗</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- SITE FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <h2 class="footer-title">MAKSYM BLEIBTGLEICH</h2>
+        <p class="footer-tagline">Graphic Design • Swiss Typographic Systems • Spatial Visuals • Art Direction</p>
+      </div>
+      <div class="footer-back-to-top">
+        <button class="back-to-top-btn" id="btn-back-to-top">
+          <span>BACK TO TOP</span>
+          <span class="top-arrow">↑</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-copy">
+        © 2026 MAKSYM BLEIBTGLEICH. ALL RIGHTS RESERVED.
+      </div>
+      <div class="footer-tech">
+        CRAFTED WITH SWISS RIGOR &amp; VANILLA WEB STANDARDS
+      </div>
+    </div>
+  </footer>
+
+  <!-- DEEP-DIVE CASE STUDY MODAL / DRAWER -->
+  <div class="project-modal" id="project-modal" aria-hidden="true" role="dialog">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-window" id="modal-window">
+      
+      <div class="modal-header">
+        <div class="modal-header-meta">
+          <span class="modal-num" id="modal-num">01 / 06</span>
+          <span class="modal-category" id="modal-category">BRAND IDENTITY</span>
+          <span class="modal-year" id="modal-year">2025</span>
+        </div>
+        <button class="modal-close-btn" id="modal-close-btn" aria-label="Close Case Study">
+          <span>CLOSE [ESC]</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body" id="modal-body">
+        
+        <!-- Hero Case Study Visual -->
+        <div class="modal-hero-image-wrap">
+          <img src="" alt="" id="modal-hero-img" class="modal-hero-img">
+        </div>
+
+        <div class="modal-content-grid">
+          
+          <!-- Left Column: Narrative -->
+          <div class="modal-narrative">
+            <span class="modal-client-label" id="modal-client">CLIENT: AURA ARCHITECTURE</span>
+            <h2 class="modal-title" id="modal-title">AURA Identity &amp; Systemic Stationery</h2>
+            
+            <div class="modal-section-block">
+              <h4>THE BRIEF &amp; OBJECTIVE</h4>
+              <p id="modal-brief">Brief description will load here.</p>
+            </div>
+
+            <div class="modal-section-block">
+              <h4>DESIGN STRATEGY &amp; EXECUTION</h4>
+              <p id="modal-strategy">Strategy description will load here.</p>
+            </div>
+
+            <!-- Deliverables Checklist -->
+            <div class="modal-section-block">
+              <h4>FINAL DELIVERABLES</h4>
+              <ul class="modal-deliverables-list" id="modal-deliverables">
+                <li>Deliverable items</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Right Column: Design Specs & System Breakdown -->
+          <div class="modal-specs-col">
+            
+            <!-- Typography Specs -->
+            <div class="spec-box">
+              <span class="spec-box-title">TYPOGRAPHIC SYSTEM</span>
+              <div class="spec-item-row">
+                <span class="spec-key">PRIMARY DISPLAY:</span>
+                <span class="spec-val" id="modal-type-display">Syne / Neue Haas Grotesk</span>
+              </div>
+              <div class="spec-item-row">
+                <span class="spec-key">BODY TEXT:</span>
+                <span class="spec-val" id="modal-type-body">Space Grotesk 400/500</span>
+              </div>
+              <div class="spec-item-row">
+                <span class="spec-key">TECHNICAL DATA:</span>
+                <span class="spec-val" id="modal-type-mono">JetBrains Mono 400</span>
+              </div>
+            </div>
+
+            <!-- Color Palette Swatches -->
+            <div class="spec-box">
+              <span class="spec-box-title">CHROMATIC SYSTEM (CLICK TO COPY)</span>
+              <div class="palette-swatches" id="modal-palette">
+                <!-- Injected via JS -->
+              </div>
+            </div>
+
+            <!-- Production Specifications -->
+            <div class="spec-box">
+              <span class="spec-box-title">PRODUCTION DETAILS</span>
+              <div class="spec-item-row">
+                <span class="spec-key">PRINT PROCESS:</span>
+                <span class="spec-val" id="modal-print-process">Offset Lithography + Blind Deboss</span>
+              </div>
+              <div class="spec-item-row">
+                <span class="spec-key">PAPER STOCK:</span>
+                <span class="spec-val" id="modal-paper-stock">Colorplan Dark Grey 350gsm</span>
+              </div>
+              <div class="spec-item-row">
+                <span class="spec-key">BINDING / FINISH:</span>
+                <span class="spec-val" id="modal-finish">Matte UV + Custom Die-Cut</span>
+              </div>
+            </div>
+
+            <div class="modal-inquire-action">
+              <button class="modal-cta-btn" id="modal-cta-inquire">
+                DISCUSS SIMILAR PROJECT →
+              </button>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Toast Notification Alert -->
+  <div class="toast-notification" id="toast-notification" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>
